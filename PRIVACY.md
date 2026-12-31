@@ -25,4 +25,4 @@ TurnPack is a 100% local, pure-frontend Chrome extension. Your conversations nev
 The TurnPack extension makes **zero external network requests**.
 
 ## 5. Contact
-For privacy questions or bug reports, open an issue in the TurnPack repository or contact the developer via the Chrome Web Store support link.
+For privacy questions or bug reports, open an issue on [GitHub Issues](https://github.com/GingerLessowo/turnpack-site/issues) or contact the developer via the [Chrome Web Store listing](https://chromewebstore.google.com/detail/alldpedpiiohceboddgngjigibplofhl).

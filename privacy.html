@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy — TurnPack</title>
   <meta name="description" content="TurnPack is a 100% local Chrome extension. Zero data collection, zero tracking, zero external network requests." />
+  <link rel="canonical" href="https://gingerlessowo.github.io/turnpack-site/privacy.html" />
+  <link rel="icon" type="image/png" href="./assets/icon-128.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -242,15 +244,18 @@
       <p>The TurnPack extension itself makes <strong>zero external network requests</strong>.</p>
 
       <h2>5. Contact</h2>
-      <p>For privacy questions or bug reports, open an issue in the TurnPack site repository or contact the developer via the Chrome Web Store support link.</p>
+      <p>For privacy questions or bug reports, open an issue on <a href="https://github.com/GingerLessowo/turnpack-site/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a> or contact the developer via the <a href="https://chromewebstore.google.com/detail/alldpedpiiohceboddgngjigibplofhl" target="_blank" rel="noopener noreferrer">Chrome Web Store listing</a>.</p>
     </article>
   </main>
 
   <footer>
-    <strong>TurnPack</strong> · Pure frontend, zero data collection · v0.5.5
+    <strong>TurnPack</strong> · Pure frontend, zero data collection · v0.5.5 · <a href="https://chromewebstore.google.com/detail/alldpedpiiohceboddgngjigibplofhl" target="_blank" rel="noopener noreferrer">Chrome Web Store</a> · <a href="https://github.com/GingerLessowo/turnpack-site/issues" target="_blank" rel="noopener noreferrer">Support</a>
   </footer>
 
   <script>
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
     document.getElementById('themeToggle').addEventListener('click', () => {
       const root = document.documentElement;
       root.setAttribute('data-theme', root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
