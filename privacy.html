@@ -9,37 +9,43 @@
   <link rel="icon" type="image/png" href="./assets/icon-128.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --primary: #0D9488;
-      --bg: #F0FDFA;
+      --bg: #FAFAFA;
       --card: #FFFFFF;
-      --fg: #134E4A;
-      --body: #1E293B;
-      --muted: #E8F1F4;
-      --muted-fg: #475569;
-      --border: #99F6E4;
-      --border-subtle: #CBD5E1;
+      --fg: #09090B;
+      --body: #3F3F46;
+      --muted: #F4F4F5;
+      --muted-fg: #71717A;
+      --border: #E4E4E7;
+      --border-strong: #D4D4D8;
+      --primary: #18181B;
+      --on-primary: #FFFFFF;
+      --ok: #059669;
       --ok-bg: #ECFDF5;
       --ok-fg: #065F46;
-      --ok-border: #6EE7B7;
+      --ok-border: #A7F3D0;
+      --nav-bg: rgba(250, 250, 250, 0.80);
       --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
     }
     [data-theme="dark"] {
-      --primary: #14B8A6;
-      --bg: #0F172A;
-      --card: #1B2336;
-      --fg: #F8FAFC;
-      --body: #E2E8F0;
-      --muted: #272F42;
-      --muted-fg: #94A3B8;
-      --border: #334155;
-      --border-subtle: #475569;
-      --ok-bg: #052E16;
-      --ok-fg: #6EE7B7;
-      --ok-border: #059669;
+      --bg: #09090B;
+      --card: #111113;
+      --fg: #FAFAFA;
+      --body: #D4D4D8;
+      --muted: #18181B;
+      --muted-fg: #A1A1AA;
+      --border: #27272A;
+      --border-strong: #3F3F46;
+      --primary: #FAFAFA;
+      --on-primary: #09090B;
+      --ok: #10B981;
+      --ok-bg: rgba(16, 185, 129, 0.12);
+      --ok-fg: #34D399;
+      --ok-border: rgba(16, 185, 129, 0.28);
+      --nav-bg: rgba(9, 9, 11, 0.78);
     }
     *, *::before, *::after { box-sizing: border-box; }
     body {
@@ -47,25 +53,27 @@
       background: var(--bg);
       color: var(--body);
       font-family: var(--font-sans);
-      font-size: 16px;
+      font-size: 15.5px;
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
-    a { color: var(--primary); text-decoration: none; font-weight: 600; }
-    a:hover { text-decoration: underline; }
-    a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+    a { color: var(--fg); text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 3px; font-weight: 500; }
+    a:hover { text-decoration-color: var(--fg); }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--ok); outline-offset: 2px; }
     .nav {
       position: sticky;
       top: 0;
       z-index: 20;
-      background: var(--card);
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
     .nav-inner {
       max-width: 820px;
       margin: 0 auto;
       padding: 0 20px;
-      height: 62px;
+      height: 60px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -76,23 +84,24 @@
       align-items: center;
       gap: 9px;
       color: var(--fg);
-      font-weight: 800;
-      font-size: 17px;
+      font-weight: 600;
+      font-size: 15.5px;
       letter-spacing: -0.02em;
       text-decoration: none;
     }
-    .brand:hover { text-decoration: none; }
     .brand-mark {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
       background: var(--primary);
-      color: #000000;
+      color: var(--on-primary);
     }
-    .nav-actions { display: flex; align-items: center; gap: 14px; font-size: 14px; }
+    .nav-actions { display: flex; align-items: center; gap: 14px; font-size: 13.5px; }
+    .nav-actions a { color: var(--muted-fg); text-decoration: none; }
+    .nav-actions a:hover { color: var(--fg); }
     .theme-btn {
       display: inline-flex;
       align-items: center;
@@ -100,12 +109,12 @@
       width: 34px;
       height: 34px;
       border-radius: 8px;
-      border: 1px solid var(--border-subtle);
+      border: 1px solid var(--border);
       background: var(--card);
       color: var(--muted-fg);
       cursor: pointer;
     }
-    .theme-btn:hover { color: var(--fg); border-color: var(--primary); }
+    .theme-btn:hover { color: var(--fg); background: var(--muted); border-color: var(--border-strong); }
     main {
       max-width: 820px;
       margin: 36px auto 64px;
@@ -113,7 +122,7 @@
     }
     .card {
       background: var(--card);
-      border: 1.5px solid var(--border);
+      border: 1px solid var(--border);
       border-radius: 14px;
       padding: 36px 40px;
     }
@@ -124,59 +133,60 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 4px 11px;
+      padding: 4px 10px;
       border-radius: 999px;
       background: var(--ok-bg);
       border: 1px solid var(--ok-border);
       color: var(--ok-fg);
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 600;
       margin-bottom: 14px;
     }
     h1 {
       margin: 0 0 8px;
-      font-size: 32px;
-      line-height: 1.2;
+      font-size: 30px;
+      line-height: 1.18;
       color: var(--fg);
-      letter-spacing: -0.025em;
+      letter-spacing: -0.03em;
     }
     .meta {
       margin: 0 0 24px;
-      font-size: 14px;
+      font-size: 13.5px;
       color: var(--muted-fg);
       padding-bottom: 18px;
       border-bottom: 1px solid var(--border);
     }
     h2 {
       margin: 28px 0 10px;
-      font-size: 19px;
+      font-size: 18px;
       color: var(--fg);
-      letter-spacing: -0.015em;
+      letter-spacing: -0.02em;
     }
     p { margin: 10px 0; }
     ul { margin: 10px 0; padding-left: 22px; }
     li { margin: 6px 0; }
     code {
       font-family: var(--font-mono);
-      font-size: 0.9em;
+      font-size: 0.88em;
       background: var(--muted);
+      border: 1px solid var(--border);
       color: var(--fg);
-      padding: 2px 6px;
-      border-radius: 4px;
+      padding: 1px 6px;
+      border-radius: 5px;
     }
     .callout {
-      margin: 24px 0;
+      margin: 22px 0;
       padding: 14px 18px;
       border-radius: 10px;
       background: var(--ok-bg);
       border: 1px solid var(--ok-border);
       color: var(--ok-fg);
-      font-weight: 600;
-      font-size: 15px;
+      font-weight: 500;
+      font-size: 14.5px;
     }
     footer {
       border-top: 1px solid var(--border);
-      background: var(--card);
+      background: var(--bg);
       padding: 20px;
       text-align: center;
       font-size: 13px;
@@ -189,14 +199,14 @@
     <div class="nav-inner">
       <a class="brand" href="./">
         <span class="brand-mark">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="6" x2="5" y2="18"/><line x1="10" y1="7" x2="19" y2="7"/><line x1="10" y1="12" x2="17" y2="12"/><line x1="10" y1="17" x2="15" y2="17"/><circle cx="19" cy="17" r="1.5" fill="currentColor" stroke="none"/></svg>
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="6" x2="5" y2="18"/><line x1="10" y1="7" x2="19" y2="7"/><line x1="10" y1="12" x2="17" y2="12"/><line x1="10" y1="17" x2="15" y2="17"/><circle cx="19" cy="17" r="1.5" fill="currentColor" stroke="none"/></svg>
         </span>
         TurnPack
       </a>
       <div class="nav-actions">
         <a href="./">Back to Home</a>
         <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle dark mode">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         </button>
       </div>
     </div>
@@ -209,7 +219,7 @@
         Zero Data Collection
       </div>
       <h1>Privacy Policy — TurnPack</h1>
-      <p class="meta"><strong>Effective Date:</strong> December 30, 2026 · Applies to TurnPack Chrome Extension (v0.5.5+)</p>
+      <p class="meta"><strong>Effective Date:</strong> January 1, 2027 · Applies to TurnPack Chrome Extension (v0.5.6+)</p>
 
       <p>TurnPack is a 100% local, pure-frontend Chrome extension. Your conversations never leave your browser.</p>
 
@@ -237,7 +247,7 @@
       <ul>
         <li><strong><code>storage</code></strong>: Saves your local UI preferences only (collapsed rail state, light/dark theme choice, and default export toggles) using <code>chrome.storage.local</code>. Nothing is synced or sent to external servers.</li>
         <li><strong><code>activeTab</code></strong>: Lets the TurnPack popup read the active tab's status (platform name, turn count, integrity state) and send user-initiated actions (toggle outline rail, run full <code>Scan All</code>, open export preview) only when you click the extension icon.</li>
-        <li><strong>Content script hosts (<code>chatgpt.com</code>, <code>chat.openai.com</code>, <code>claude.ai</code>, <code>gemini.google.com</code>)</strong>: Attaches the collapsible outline navigator strictly on supported AI chat pages.</li>
+        <li><strong>Content script hosts (<code>chatgpt.com</code>, <code>chat.openai.com</code>, <code>claude.ai</code>, <code>gemini.google.com</code>, <code>chat.deepseek.com</code>)</strong>: Attaches the collapsible outline navigator strictly on supported AI chat pages.</li>
       </ul>
 
       <h2>4. Network Requests</h2>
@@ -249,7 +259,7 @@
   </main>
 
   <footer>
-    <strong>TurnPack</strong> · Pure frontend, zero data collection · v0.5.5 · <a href="https://chromewebstore.google.com/detail/alldpedpiiohceboddgngjigibplofhl" target="_blank" rel="noopener noreferrer">Chrome Web Store</a> · <a href="https://github.com/GingerLessowo/turnpack-site/issues" target="_blank" rel="noopener noreferrer">Support</a>
+    <strong>TurnPack</strong> · Pure frontend, zero data collection · v0.5.6 · <a href="https://chromewebstore.google.com/detail/alldpedpiiohceboddgngjigibplofhl" target="_blank" rel="noopener noreferrer">Chrome Web Store</a> · <a href="https://github.com/GingerLessowo/turnpack-site/issues" target="_blank" rel="noopener noreferrer">Support</a>
   </footer>
 
   <script>

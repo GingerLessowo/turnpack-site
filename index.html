@@ -4,75 +4,85 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TurnPack — Navigate Long AI Chats, Verify Zero Drops, Export Clean Markdown &amp; PDF</title>
-  <meta name="description" content="Chrome extension for ChatGPT, Claude, and Gemini. Outline long chats, catch lazy-loaded dropped turns, convert formulas to $ / $$, and pack selected turns into Context Handoff or clean PDF. 100% local." />
+  <meta name="description" content="100% local Chrome extension for ChatGPT, Claude, Gemini &amp; DeepSeek. Outline long chats, catch lazy-loaded dropped turns, convert formulas to $ / $$, and pack selected turns into Context Handoff or clean PDF." />
   <link rel="canonical" href="https://gingerlessowo.github.io/turnpack-site/" />
   <link rel="icon" type="image/png" href="./assets/icon-128.png" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="TurnPack" />
-  <meta property="og:title" content="TurnPack — AI Chat Navigator, Math Exporter &amp; Context Handoff" />
-  <meta property="og:description" content="100% local Chrome extension for ChatGPT, Claude, and Gemini. Collapsible outline rail, zero-silent-drop Scan All verification, lossless $ / $$ LaTeX, and clean Markdown / Context Handoff / PDF export." />
+  <meta property="og:title" content="TurnPack — Verify Long AI Chats, Fix LaTeX &amp; Pack Context Handoffs" />
+  <meta property="og:description" content="100% local Chrome extension for ChatGPT, Claude, Gemini &amp; DeepSeek. Collapsible outline rail, honest Scan All integrity check, lossless $ / $$ LaTeX, and selective Context Handoff or clean PDF export." />
   <meta property="og:url" content="https://gingerlessowo.github.io/turnpack-site/" />
   <meta property="og:image" content="https://gingerlessowo.github.io/turnpack-site/assets/01-hero-outline-rail.png" />
   <meta property="og:image:width" content="1280" />
   <meta property="og:image:height" content="800" />
   <meta property="og:image:alt" content="TurnPack collapsible outline rail showing Verified 18 turns inside a ChatGPT conversation" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="TurnPack — AI Chat Navigator, Math Exporter &amp; Context Handoff" />
-  <meta name="twitter:description" content="Navigate long ChatGPT, Claude &amp; Gemini chats, verify zero dropped turns, convert math to $ / $$, and export clean Markdown or PDF. 100% local." />
+  <meta name="twitter:title" content="TurnPack — Verify Long AI Chats, Fix LaTeX &amp; Pack Context Handoffs" />
+  <meta name="twitter:description" content="Navigate long ChatGPT, Claude, Gemini &amp; DeepSeek chats, verify zero dropped turns, convert math to $ / $$, and export clean handoffs or PDF. 100% local." />
   <meta name="twitter:image" content="https://gingerlessowo.github.io/turnpack-site/assets/01-hero-outline-rail.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
-    /* Design tokens from design-system/turnpack/MASTER.md (ui-ux-pro-max) */
+    /* TurnPack Design System v2 — Linear/Vercel monochrome precision + restrained semantic emerald */
     :root {
-      --primary: #0D9488;
-      --on-primary: #000000;
-      --secondary: #14B8A6;
-      --accent: #EA580C;
-      --on-accent: #000000;
-      --bg: #F0FDFA;
+      --bg: #FAFAFA;
+      --bg-subtle: #F4F4F5;
       --card: #FFFFFF;
-      --fg: #134E4A;
-      --body: #1E293B;
-      --muted: #E8F1F4;
-      --muted-fg: #475569;
-      --border: #99F6E4;
-      --border-subtle: #CBD5E1;
+      --fg: #09090B;
+      --body: #3F3F46;
+      --muted: #F4F4F5;
+      --muted-fg: #71717A;
+      --border: #E4E4E7;
+      --border-strong: #D4D4D8;
+      --primary: #18181B;
+      --primary-hover: #27272A;
+      --on-primary: #FFFFFF;
+      --ok: #059669;
       --ok-bg: #ECFDF5;
       --ok-fg: #065F46;
-      --ok-border: #6EE7B7;
-      --warn-bg: #FFFBEB;
-      --warn-fg: #92400E;
-      --warn-border: #FCD34D;
-      --code-bg: #0F172A;
-      --code-fg: #E2E8F0;
+      --ok-border: #A7F3D0;
+      --nav-bg: rgba(250, 250, 250, 0.80);
+      --dot-color: rgba(24, 24, 27, 0.08);
+      --spotlight: rgba(16, 185, 129, 0.06);
+      --code-bg: #0C0C0E;
+      --code-fg: #E4E4E7;
+      --code-bar: #141416;
+      --code-border: #27272A;
+      --shadow-shell: 0 24px 60px -20px rgba(9, 9, 11, 0.14), 0 4px 16px -4px rgba(9, 9, 11, 0.06);
+      --shadow-card: 0 1px 2px rgba(9, 9, 11, 0.04);
+      --shadow-card-hover: 0 12px 30px -12px rgba(9, 9, 11, 0.10);
       --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
     }
 
     [data-theme="dark"] {
-      --primary: #14B8A6;
-      --on-primary: #0F172A;
-      --secondary: #2DD4BF;
-      --accent: #FB923C;
-      --on-accent: #0F172A;
-      --bg: #0F172A;
-      --card: #1B2336;
-      --fg: #F8FAFC;
-      --body: #E2E8F0;
-      --muted: #272F42;
-      --muted-fg: #94A3B8;
-      --border: #334155;
-      --border-subtle: #475569;
-      --ok-bg: #052E16;
-      --ok-fg: #6EE7B7;
-      --ok-border: #059669;
-      --warn-bg: #451A03;
-      --warn-fg: #FCD34D;
-      --warn-border: #D97706;
-      --code-bg: #0B1120;
-      --code-fg: #F1F5F9;
+      --bg: #09090B;
+      --bg-subtle: #111113;
+      --card: #111113;
+      --fg: #FAFAFA;
+      --body: #D4D4D8;
+      --muted: #18181B;
+      --muted-fg: #A1A1AA;
+      --border: #27272A;
+      --border-strong: #3F3F46;
+      --primary: #FAFAFA;
+      --primary-hover: #E4E4E7;
+      --on-primary: #09090B;
+      --ok: #10B981;
+      --ok-bg: rgba(16, 185, 129, 0.12);
+      --ok-fg: #34D399;
+      --ok-border: rgba(16, 185, 129, 0.28);
+      --nav-bg: rgba(9, 9, 11, 0.78);
+      --dot-color: rgba(255, 255, 255, 0.07);
+      --spotlight: rgba(16, 185, 129, 0.10);
+      --code-bg: #09090B;
+      --code-fg: #E4E4E7;
+      --code-bar: #111113;
+      --code-border: #27272A;
+      --shadow-shell: 0 32px 80px -24px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.03);
+      --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.02) inset;
+      --shadow-card-hover: 0 16px 36px -16px rgba(0, 0, 0, 0.65);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -82,28 +92,42 @@
       background: var(--bg);
       color: var(--body);
       font-family: var(--font-sans);
-      font-size: 16px;
+      font-size: 15.5px;
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: clip;
     }
 
     a:focus-visible, button:focus-visible, input:focus-visible {
-      outline: 2px solid var(--primary);
+      outline: 2px solid var(--ok);
       outline-offset: 2px;
     }
 
     .wrap {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 0 24px;
     }
 
-    /* Nav */
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--muted);
+      border: 1px solid var(--border);
+      color: var(--fg);
+    }
+
+    /* Sticky translucent glass nav */
     .nav {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: var(--card);
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
 
@@ -111,18 +135,18 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 64px;
+      height: 60px;
       gap: 16px;
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       text-decoration: none;
       color: var(--fg);
-      font-weight: 800;
-      font-size: 18px;
+      font-weight: 600;
+      font-size: 15.5px;
       letter-spacing: -0.02em;
     }
 
@@ -130,9 +154,9 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
       background: var(--primary);
       color: var(--on-primary);
     }
@@ -146,7 +170,7 @@
     .nav-link {
       color: var(--muted-fg);
       text-decoration: none;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 500;
       transition: color 150ms ease;
     }
@@ -158,99 +182,189 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 10px 18px;
+      padding: 9px 16px;
       border-radius: 8px;
       font-family: inherit;
-      font-size: 14px;
-      font-weight: 700;
+      font-size: 13.5px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
       text-decoration: none;
       cursor: pointer;
-      border: none;
-      transition: opacity 180ms ease, background 180ms ease;
+      border: 1px solid transparent;
+      transition: background 160ms ease, color 160ms ease, border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+      white-space: nowrap;
+    }
+
+    .btn-lg {
+      padding: 11px 20px;
+      font-size: 14px;
+      font-weight: 600;
     }
 
     .btn-primary {
-      background: var(--accent);
-      color: var(--on-accent);
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: 0 1px 2px rgba(9, 9, 11, 0.16);
     }
 
-    .btn-primary:hover { opacity: 0.90; }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
 
     .btn-secondary {
       background: var(--card);
       color: var(--fg);
-      border: 2px solid var(--primary);
+      border-color: var(--border);
+      box-shadow: var(--shadow-card);
     }
 
-    .btn-secondary:hover { background: var(--muted); }
+    .btn-secondary:hover {
+      background: var(--muted);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
 
     .icon-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 8px;
-      border: 1px solid var(--border-subtle);
+      border: 1px solid var(--border);
       background: var(--card);
-      color: var(--fg);
+      color: var(--muted-fg);
       cursor: pointer;
-      transition: background 150ms ease;
+      transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
     }
 
-    .icon-btn:hover { background: var(--muted); }
+    .icon-btn:hover {
+      background: var(--muted);
+      color: var(--fg);
+      border-color: var(--border-strong);
+    }
 
-    /* Hero */
+    /* Hero with subtle dot grid + radial spotlight */
+    .hero-band {
+      position: relative;
+      background-image:
+        radial-gradient(640px circle at 50% 0%, var(--spotlight), transparent 70%),
+        radial-gradient(var(--dot-color) 1px, transparent 1px);
+      background-size: 100% 100%, 24px 24px;
+      background-position: 0 0, center top;
+    }
+
     .hero {
-      padding: 64px 0 40px;
+      padding: 76px 0 44px;
       text-align: center;
     }
 
     .eyebrow {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 5px 12px;
+      gap: 7px;
+      padding: 4px 11px 4px 8px;
       border-radius: 999px;
       background: var(--card);
       border: 1px solid var(--border);
-      color: var(--fg);
+      color: var(--body);
       font-size: 12px;
-      font-weight: 600;
-      margin-bottom: 20px;
+      font-weight: 500;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--ok);
+      box-shadow: 0 0 0 3px var(--ok-bg);
+      flex-shrink: 0;
     }
 
     .hero h1 {
-      margin: 0 auto 18px;
+      margin: 0 auto 20px;
       max-width: 820px;
-      font-size: clamp(32px, 5vw, 54px);
-      line-height: 1.08;
-      font-weight: 800;
-      letter-spacing: -0.03em;
+      font-size: clamp(34px, 5.2vw, 56px);
+      line-height: 1.06;
+      font-weight: 700;
+      letter-spacing: -0.04em;
       color: var(--fg);
+      text-wrap: balance;
+    }
+
+    .hero h1 .muted-phrase {
+      color: var(--muted-fg);
+      font-weight: 600;
     }
 
     .hero-sub {
       margin: 0 auto 28px;
-      max-width: 660px;
-      font-size: clamp(16px, 2vw, 19px);
+      max-width: 650px;
+      font-size: clamp(15.5px, 1.9vw, 17.5px);
+      line-height: 1.62;
       color: var(--muted-fg);
+      text-wrap: balance;
     }
+
+    .hero-sub strong { color: var(--fg); font-weight: 600; }
 
     .hero-cta {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 12px;
-      margin-bottom: 20px;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    /* Platform strip */
+    .platform-strip {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .platform-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--fg);
+      box-shadow: var(--shadow-card);
+    }
+
+    .platform-pill-new {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 600;
+      padding: 1px 4px;
+      border-radius: 4px;
+      background: var(--ok-bg);
+      color: var(--ok-fg);
+      border: 1px solid var(--ok-border);
+      letter-spacing: 0.02em;
     }
 
     .hero-trust {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 18px;
-      font-size: 13px;
+      gap: 20px;
+      font-size: 12.5px;
       color: var(--muted-fg);
     }
 
@@ -260,18 +374,51 @@
       gap: 6px;
     }
 
-    /* Interactive Demo (Product Demo + Features pattern) */
+    .trust-item svg { color: var(--ok); }
+
+    /* Interactive Demo — window-chrome framed shell */
     .demo-section {
-      padding: 20px 0 64px;
+      padding: 12px 0 80px;
+    }
+
+    .demo-frame {
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--card);
+      box-shadow: var(--shadow-shell);
+    }
+
+    .window-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      height: 38px;
+      padding: 0 14px;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted-fg);
+    }
+
+    .window-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .window-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--border-strong);
     }
 
     .demo-shell {
       display: grid;
-      grid-template-columns: 310px 1fr;
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      background: var(--card);
+      grid-template-columns: 312px 1fr;
     }
 
     .demo-rail {
@@ -287,9 +434,10 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-weight: 700;
-      font-size: 13px;
+      font-weight: 600;
+      font-size: 12.5px;
       color: var(--fg);
+      letter-spacing: -0.01em;
     }
 
     .integrity-pill {
@@ -308,11 +456,11 @@
     .demo-turn {
       display: flex;
       align-items: flex-start;
-      gap: 8px;
+      gap: 9px;
       padding: 9px 10px;
       border-radius: 8px;
       background: var(--card);
-      border: 1px solid var(--border-subtle);
+      border: 1px solid var(--border);
       cursor: pointer;
       text-align: left;
       font-family: inherit;
@@ -320,15 +468,16 @@
       transition: border-color 150ms ease, background 150ms ease;
     }
 
-    .demo-turn:hover { border-color: var(--primary); }
-    .demo-turn input { accent-color: var(--primary); margin-top: 2px; cursor: pointer; }
-    .demo-turn-title { font-size: 12.5px; font-weight: 600; display: block; }
+    .demo-turn:hover { border-color: var(--border-strong); background: var(--muted); }
+    .demo-turn input { accent-color: var(--primary); margin-top: 3px; cursor: pointer; }
+    .demo-turn-title { font-size: 12.5px; font-weight: 600; display: block; color: var(--fg); }
     .demo-turn-meta { font-family: var(--font-mono); font-size: 10.5px; color: var(--muted-fg); }
 
     .demo-output {
       display: flex;
       flex-direction: column;
       min-width: 0;
+      background: var(--code-bg);
     }
 
     .demo-tabs {
@@ -336,210 +485,110 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 10px 14px;
-      border-bottom: 1px solid var(--border-subtle);
-      background: var(--card);
+      padding: 9px 14px;
+      border-bottom: 1px solid var(--code-border);
+      background: var(--code-bar);
       flex-wrap: wrap;
     }
 
-    .tab-group { display: flex; gap: 6px; }
-
-    .tab-btn {
-      padding: 6px 12px;
-      border-radius: 6px;
-      border: 1px solid var(--border-subtle);
-      background: transparent;
-      color: var(--muted-fg);
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
+    .tab-group {
+      display: inline-flex;
+      gap: 2px;
+      padding: 3px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--code-border);
     }
 
+    .tab-btn {
+      padding: 5px 11px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: #A1A1AA;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 150ms ease, color 150ms ease;
+    }
+
+    .tab-btn:hover { color: #FAFAFA; }
+
     .tab-btn.is-active {
-      background: var(--primary);
-      color: var(--on-primary);
-      border-color: var(--primary);
+      background: #27272A;
+      color: #FAFAFA;
     }
 
     .filename {
       font-family: var(--font-mono);
       font-size: 11px;
+      color: #A1A1AA;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .demo-rail-head .filename {
       color: var(--muted-fg);
     }
 
     .demo-pre {
       margin: 0;
-      padding: 18px 20px;
+      padding: 20px 22px;
       background: var(--code-bg);
       color: var(--code-fg);
       font-family: var(--font-mono);
       font-size: 12.5px;
-      line-height: 1.6;
+      line-height: 1.65;
       overflow: auto;
       flex: 1;
-      min-height: 310px;
+      min-height: 318px;
       white-space: pre-wrap;
       word-break: break-word;
     }
 
-    /* Features */
+    /* Sections */
     .section {
-      padding: 56px 0;
+      padding: 76px 0;
       border-top: 1px solid var(--border);
+      scroll-margin-top: 64px;
+    }
+
+    #demo {
+      scroll-margin-top: 76px;
+    }
+
+    .section-eyebrow {
+      display: block;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted-fg);
+      margin-bottom: 10px;
     }
 
     .section-title {
-      margin: 0 0 10px;
+      margin: 0 0 12px;
       font-size: clamp(24px, 3vw, 34px);
-      font-weight: 800;
-      letter-spacing: -0.02em;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.14;
       color: var(--fg);
       text-align: center;
+      text-wrap: balance;
     }
 
     .section-sub {
-      margin: 0 auto 36px;
+      margin: 0 auto 40px;
       max-width: 600px;
       text-align: center;
       color: var(--muted-fg);
+      font-size: 15.5px;
     }
 
-    .grid-4 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
-    }
-
-    .feature-card {
-      background: var(--card);
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 24px;
-    }
-
-    .feature-icon {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 40px;
-      height: 40px;
-      border-radius: 9px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--primary);
-      margin-bottom: 14px;
-    }
-
-    .feature-card h3 {
-      margin: 0 0 8px;
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--fg);
-    }
-
-    .feature-card p {
-      margin: 0;
-      color: var(--muted-fg);
-      font-size: 14.5px;
-    }
-
-    /* Comparison table */
-    .table-wrap {
-      overflow-x: auto;
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      background: var(--card);
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 14px;
-    }
-
-    th, td {
-      padding: 13px 16px;
-      border-bottom: 1px solid var(--border-subtle);
-      text-align: left;
-    }
-
-    tr:last-child td { border-bottom: none; }
-
-    th {
-      background: var(--bg);
-      color: var(--fg);
-      font-weight: 700;
-      font-size: 13px;
-    }
-
-    .yes { color: var(--ok-fg); font-weight: 700; }
-    .no { color: var(--muted-fg); }
-
-    /* Pricing */
-    .pricing-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
-      max-width: 780px;
-      margin: 0 auto;
-    }
-
-    .price-card {
-      background: var(--card);
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 28px;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .price-card.featured {
-      border-color: var(--primary);
-      border-width: 2px;
-    }
-
-    .price-tag {
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--primary);
-    }
-
-    .price-val {
-      margin: 8px 0 4px;
-      font-size: 36px;
-      font-weight: 800;
-      color: var(--fg);
-      letter-spacing: -0.02em;
-    }
-
-    .price-note {
-      font-size: 13px;
-      color: var(--muted-fg);
-      margin-bottom: 18px;
-    }
-
-    .price-list {
-      list-style: none;
-      padding: 0;
-      margin: 0 0 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      font-size: 14px;
-      flex: 1;
-    }
-
-    .price-list li {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    /* Screenshots gallery */
+    /* Screenshots gallery (framed craft) */
     .shots-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -550,15 +599,20 @@
       margin: 0;
       min-width: 0;
       background: var(--card);
-      border: 1.5px solid var(--border);
+      border: 1px solid var(--border);
       border-radius: 12px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: border-color 180ms ease;
+      box-shadow: var(--shadow-card);
+      transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
     }
 
-    .shot-card:hover { border-color: var(--primary); }
+    .shot-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-card-hover);
+      transform: translateY(-2px);
+    }
 
     .shot-trigger {
       display: block;
@@ -566,31 +620,235 @@
       padding: 0;
       margin: 0;
       border: none;
-      background: var(--bg);
-      cursor: pointer;
-      line-height: 0;
+      background: var(--bg-subtle);
+      color: var(--muted-fg);
+      font-family: inherit;
+      font-size: 13px;
+      line-height: 1.4;
+      cursor: zoom-in;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
     }
 
     .shot-trigger img {
       display: block;
       width: 100%;
-      height: auto;
-      aspect-ratio: 16 / 10;
+      height: 100%;
       object-fit: cover;
     }
 
     .shot-caption {
-      padding: 12px 16px;
+      padding: 14px 16px;
       border-top: 1px solid var(--border);
       font-size: 13.5px;
       color: var(--muted-fg);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .shot-caption-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
 
     .shot-caption strong {
-      display: block;
       color: var(--fg);
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: -0.01em;
+    }
+
+    .shot-badge {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ok-fg);
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      padding: 2px 6px;
+      border-radius: 5px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Bento features grid */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .feature-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 26px;
+      box-shadow: var(--shadow-card);
+      transition: border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .feature-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-card-hover);
+    }
+
+    .feature-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .feature-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--fg);
+    }
+
+    .feature-idx {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted-fg);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .feature-card h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--fg);
+    }
+
+    .feature-card p {
+      margin: 0;
+      color: var(--muted-fg);
+      font-size: 14.5px;
+      line-height: 1.6;
+    }
+
+    .feature-card strong { color: var(--fg); font-weight: 600; }
+
+    /* Comparison table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--card);
+      box-shadow: var(--shadow-card);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    th {
+      background: var(--bg-subtle);
+      color: var(--fg);
+      font-weight: 600;
+      font-size: 12.5px;
+      letter-spacing: -0.01em;
+    }
+
+    .yes {
+      color: var(--ok-fg);
+      font-weight: 600;
+    }
+
+    .no { color: var(--muted-fg); }
+
+    /* Pricing */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .price-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-card);
+    }
+
+    .price-card.featured {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-card-hover);
+    }
+
+    .price-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted-fg);
+    }
+
+    .price-card.featured .price-tag {
+      color: var(--ok-fg);
+    }
+
+    .price-val {
+      margin: 10px 0 4px;
+      font-size: 38px;
       font-weight: 700;
-      margin-bottom: 2px;
+      color: var(--fg);
+      letter-spacing: -0.035em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+
+    .price-note {
+      font-size: 13.5px;
+      color: var(--muted-fg);
+      margin-bottom: 20px;
+    }
+
+    .price-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--body);
+      flex: 1;
+    }
+
+    .price-list li {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .price-list svg {
+      color: var(--ok);
+      flex-shrink: 0;
     }
 
     /* Lightbox */
@@ -602,7 +860,8 @@
       align-items: center;
       justify-content: center;
       padding: 24px;
-      background: rgba(15, 23, 42, 0.86);
+      background: rgba(9, 9, 11, 0.86);
+      backdrop-filter: blur(8px);
     }
 
     .lightbox.is-open { display: flex; }
@@ -612,9 +871,10 @@
       max-width: 1120px;
       width: 100%;
       background: var(--card);
-      border: 1.5px solid var(--border);
+      border: 1px solid var(--border-strong);
       border-radius: 12px;
       overflow: hidden;
+      box-shadow: var(--shadow-shell);
     }
 
     .lightbox-inner img {
@@ -630,28 +890,13 @@
       gap: 12px;
       padding: 10px 14px;
       border-top: 1px solid var(--border);
-      font-size: 13.5px;
+      font-size: 13px;
       color: var(--fg);
     }
 
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .footer-links a {
-      color: var(--primary);
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    .footer-links a:hover { text-decoration: underline; }
-
     /* Footer */
     .footer {
-      padding: 36px 0 48px;
+      padding: 32px 0 48px;
       border-top: 1px solid var(--border);
       color: var(--muted-fg);
       font-size: 13px;
@@ -665,16 +910,35 @@
       gap: 12px;
     }
 
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .footer-links a {
+      color: var(--body);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 150ms ease;
+    }
+
+    .footer-links a:hover { color: var(--fg); }
+
     @media (max-width: 860px) {
       .demo-shell { grid-template-columns: 1fr; }
       .demo-rail { border-right: none; border-bottom: 1px solid var(--border); min-width: 0; }
       .grid-4, .shots-grid, .pricing-grid { grid-template-columns: 1fr; }
       .nav-links .hide-sm { display: none; }
+      .hero { padding: 52px 0 32px; }
+      .section { padding: 56px 0; }
     }
 
     @media (max-width: 520px) {
-      .nav-links { gap: 10px; }
-      .nav .btn { padding: 8px 12px; font-size: 13px; }
+      .wrap { padding: 0 16px; }
+      .nav-links { gap: 8px; }
+      .nav .btn { padding: 7px 12px; font-size: 12.5px; }
       .eyebrow { flex-wrap: wrap; justify-content: center; text-align: center; }
     }
 
@@ -689,7 +953,7 @@
     <div class="wrap nav-inner">
       <a class="brand" href="#top">
         <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="5" y1="6" x2="5" y2="18"/>
             <line x1="10" y1="7" x2="19" y2="7"/>
             <line x1="10" y1="12" x2="17" y2="12"/>
@@ -705,7 +969,7 @@
         <a class="nav-link hide-sm" href="#features">Features</a>
         <a class="nav-link hide-sm" href="#pricing">Pricing</a>
         <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle dark mode">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
           </svg>
         </button>
@@ -715,135 +979,184 @@
   </header>
 
   <main id="top">
-    <section class="hero wrap">
-      <div class="eyebrow">
-        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-        </svg>
-        100% local · Zero backend · No monthly subscription
-      </div>
-      <h1>Stop losing turns and breaking formulas when exporting AI chats.</h1>
-      <p class="hero-sub">
-        TurnPack adds a clean collapsible outline rail to <strong>ChatGPT</strong>, <strong>Claude</strong>, and <strong>Gemini</strong> — verifies zero silent drops, converts math cleanly to <code>$ / $$</code> for Obsidian &amp; VS Code, and packs selected turns into Markdown, Context Handoff, or crisp PDF.
-      </p>
-      <div class="hero-cta">
-        <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/alldpedpiiohceboddgngjigibplofhl" target="_blank" rel="noopener noreferrer">Add to Chrome — Free</a>
-        <a class="btn btn-secondary" href="#demo">Try Live Preview</a>
-      </div>
-      <div class="hero-trust">
-        <span class="trust-item">
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
-          Minimal MV3 permissions
-        </span>
-        <span class="trust-item">
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
-          Obsidian &amp; VS Code ready LaTeX
-        </span>
-        <span class="trust-item">
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
-          No account required
-        </span>
-      </div>
-    </section>
-
-    <section id="demo" class="demo-section wrap" aria-label="Interactive Export Preview">
-      <div class="demo-shell">
-        <aside class="demo-rail">
-          <div class="demo-rail-head">
-            <span>TurnPack · ChatGPT</span>
-            <span id="demoCount" class="filename">2/2</span>
-          </div>
-          <div class="integrity-pill">
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z"/><polyline points="9 12 11 14 15 10"/></svg>
-            Verified · 2 turns from top
-          </div>
-          <label class="demo-turn">
-            <input type="checkbox" checked data-turn="0" />
-            <span>
-              <span class="demo-turn-title">01 · Derive gradient descent</span>
-              <span class="demo-turn-meta">fx 2 · math normalized</span>
-            </span>
-          </label>
-          <label class="demo-turn">
-            <input type="checkbox" checked data-turn="1" />
-            <span>
-              <span class="demo-turn-title">02 · TypeScript step helper</span>
-              <span class="demo-turn-meta">&lt;/&gt; 1 · fenced code</span>
-            </span>
-          </label>
-        </aside>
-        <div class="demo-output">
-          <div class="demo-tabs">
-            <div class="tab-group" role="tablist">
-              <button class="tab-btn is-active" type="button" data-mode="markdown">Markdown (.md)</button>
-              <button class="tab-btn" type="button" data-mode="handoff">Context Handoff</button>
-            </div>
-            <span id="demoFilename" class="filename">chatgpt-ml-optimization-2026-12-30.md</span>
-          </div>
-          <pre id="demoPreview" class="demo-pre"></pre>
+    <div class="hero-band">
+      <section class="hero wrap">
+        <div class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          100% local MV3 · Zero backend · Never a subscription
         </div>
-      </div>
-    </section>
+        <h1>
+          Verify long AI chats.<br />
+          <span class="muted-phrase">Fix LaTeX. Pack clean handoffs.</span>
+        </h1>
+        <p class="hero-sub">
+          A quiet outline rail and verified export pack for long conversations on <strong>ChatGPT</strong>, <strong>Claude</strong>, <strong>Gemini</strong>, and <strong>DeepSeek</strong> — built so nothing gets dropped by lazy loading or broken in Obsidian.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="https://chromewebstore.google.com/detail/alldpedpiiohceboddgngjigibplofhl" target="_blank" rel="noopener noreferrer">
+            Add to Chrome — Free
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a class="btn btn-secondary btn-lg" href="#demo">Try Interactive Preview</a>
+        </div>
+        <div class="platform-strip" aria-label="Supported platforms">
+          <span class="platform-pill">ChatGPT</span>
+          <span class="platform-pill">Claude</span>
+          <span class="platform-pill">Gemini</span>
+          <span class="platform-pill">DeepSeek <span class="platform-pill-new">New</span></span>
+        </div>
+        <div class="hero-trust">
+          <span class="trust-item">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+            Zero silent drops (Scan All)
+          </span>
+          <span class="trust-item">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+            Only <code>storage</code> + <code>activeTab</code>
+          </span>
+          <span class="trust-item">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+            No account required
+          </span>
+        </div>
+      </section>
+
+      <section id="demo" class="demo-section wrap" aria-label="Interactive Export Preview">
+        <div class="demo-frame">
+          <div class="window-bar" aria-hidden="true">
+            <span class="window-dots">
+              <span class="window-dot"></span>
+              <span class="window-dot"></span>
+              <span class="window-dot"></span>
+            </span>
+            <span>turnpack · interactive export preview</span>
+            <span>100% local</span>
+          </div>
+          <div class="demo-shell">
+            <aside class="demo-rail">
+              <div class="demo-rail-head">
+                <span>TurnPack · ChatGPT</span>
+                <span id="demoCount" class="filename">2/2</span>
+              </div>
+              <div class="integrity-pill">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z"/><polyline points="9 12 11 14 15 10"/></svg>
+                Verified · 2 turns from top
+              </div>
+              <label class="demo-turn">
+                <input type="checkbox" checked data-turn="0" />
+                <span>
+                  <span class="demo-turn-title">01 · Derive gradient descent</span>
+                  <span class="demo-turn-meta">fx 2 · math normalized</span>
+                </span>
+              </label>
+              <label class="demo-turn">
+                <input type="checkbox" checked data-turn="1" />
+                <span>
+                  <span class="demo-turn-title">02 · TypeScript step helper</span>
+                  <span class="demo-turn-meta">&lt;/&gt; 1 · fenced code</span>
+                </span>
+              </label>
+            </aside>
+            <div class="demo-output">
+              <div class="demo-tabs">
+                <div class="tab-group" role="tablist">
+                  <button class="tab-btn is-active" type="button" data-mode="markdown">Markdown (.md)</button>
+                  <button class="tab-btn" type="button" data-mode="handoff">Context Handoff</button>
+                </div>
+                <span id="demoFilename" class="filename">chatgpt-ml-optimization-2027-01-01.md</span>
+              </div>
+              <pre id="demoPreview" class="demo-pre"></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
 
     <section id="screenshots" class="section wrap">
+      <span class="section-eyebrow">Product Walkthrough</span>
       <h2 class="section-title">Inside TurnPack</h2>
-      <p class="section-sub">Click any screenshot to enlarge. Everything you see runs 100% locally inside your browser tab.</p>
+      <p class="section-sub">Click any frame to inspect full-resolution UI. Everything runs locally inside your browser tab.</p>
       <div class="shots-grid">
         <figure class="shot-card">
           <button class="shot-trigger" type="button" data-shot-src="./assets/01-hero-outline-rail.png" data-shot-alt="TurnPack collapsible outline rail showing Verified 18 turns, search filter, and jump pulse">
             <img src="./assets/01-hero-outline-rail.png" width="1280" height="800" loading="lazy" alt="TurnPack collapsible outline rail showing Verified 18 turns, search filter, and jump pulse" />
           </button>
-          <figcaption class="shot-caption"><strong>Outline Rail &amp; Verification</strong>Honest <code>Verified</code> status with virtual-scroll recovery.</figcaption>
-        </figure>
-        <figure class="shot-card">
-          <button class="shot-trigger" type="button" data-shot-src="./assets/02-markdown-math.png" data-shot-alt="TurnPack Markdown export preview converting LaTeX formulas cleanly to $ and $$">
-            <img src="./assets/02-markdown-math.png" width="1280" height="800" loading="lazy" alt="TurnPack Markdown export preview converting LaTeX formulas cleanly to $ and $$" />
-          </button>
-          <figcaption class="shot-caption"><strong>Markdown &amp; LaTeX</strong>Code-safe <code>$ / $$</code> conversion for Obsidian &amp; VS Code.</figcaption>
+          <figcaption class="shot-caption">
+            <div class="shot-caption-head"><strong>Outline Rail &amp; Verification</strong><span class="shot-badge">Zero drop</span></div>
+            <div>Honest <code>Verified</code> status with virtual-scroll recovery.</div>
+          </figcaption>
         </figure>
         <figure class="shot-card">
           <button class="shot-trigger" type="button" data-shot-src="./assets/03-context-handoff.png" data-shot-alt="TurnPack Context Handoff pack with selective turns and token savings meter">
             <img src="./assets/03-context-handoff.png" width="1280" height="800" loading="lazy" alt="TurnPack Context Handoff pack with selective turns and token savings meter" />
           </button>
-          <figcaption class="shot-caption"><strong>Context Handoff Pack</strong>Send only key turns to a fresh chat with token estimates.</figcaption>
+          <figcaption class="shot-caption">
+            <div class="shot-caption-head"><strong>Context Handoff Pack</strong><span class="shot-badge">Handoff</span></div>
+            <div>Send only key turns to a fresh chat with token estimates.</div>
+          </figcaption>
+        </figure>
+        <figure class="shot-card">
+          <button class="shot-trigger" type="button" data-shot-src="./assets/02-markdown-math.png" data-shot-alt="TurnPack Markdown export preview converting LaTeX formulas cleanly to $ and $$">
+            <img src="./assets/02-markdown-math.png" width="1280" height="800" loading="lazy" alt="TurnPack Markdown export preview converting LaTeX formulas cleanly to $ and $$" />
+          </button>
+          <figcaption class="shot-caption">
+            <div class="shot-caption-head"><strong>Markdown &amp; LaTeX</strong><span class="shot-badge">Lossless</span></div>
+            <div>Code-safe <code>$ / $$</code> conversion for Obsidian &amp; VS Code.</div>
+          </figcaption>
         </figure>
         <figure class="shot-card">
           <button class="shot-trigger" type="button" data-shot-src="./assets/04-clean-pdf.png" data-shot-alt="TurnPack Clean PDF preview with native MathML equations and unbroken code block">
             <img src="./assets/04-clean-pdf.png" width="1280" height="800" loading="lazy" alt="TurnPack Clean PDF preview with native MathML equations and unbroken code block" />
           </button>
-          <figcaption class="shot-caption"><strong>Clean PDF / Print</strong>Native MathML formulas with unbroken code blocks and tables.</figcaption>
+          <figcaption class="shot-caption">
+            <div class="shot-caption-head"><strong>Clean PDF / Print</strong><span class="shot-badge">Print-ready</span></div>
+            <div>Native MathML formulas with unbroken code blocks and tables.</div>
+          </figcaption>
         </figure>
       </div>
     </section>
 
     <section id="features" class="section wrap">
-      <h2 class="section-title">Built for people who actually reuse long AI threads</h2>
+      <span class="section-eyebrow">Core Capabilities</span>
+      <h2 class="section-title">Four essentials done cleanly</h2>
       <p class="section-sub">Most exporters silently miss lazy-loaded turns, mangle KaTeX equations, and lock PDFs behind monthly subscriptions.</p>
       <div class="grid-4">
         <article class="feature-card">
-          <div class="feature-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>
+          <div class="feature-top">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>
+            </div>
+            <span class="feature-idx">01</span>
           </div>
           <h3>Collapsible Turn Outline</h3>
           <p>Jump straight to any prompt in 100-turn chats with live scroll-spy, instant filter search, smooth highlight pulse, and adaptive light/dark theme.</p>
         </article>
         <article class="feature-card">
-          <div class="feature-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z"/><polyline points="9 12 11 14 15 10"/></svg>
+          <div class="feature-top">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z"/><polyline points="9 12 11 14 15 10"/></svg>
+            </div>
+            <span class="feature-idx">02</span>
           </div>
           <h3>Honest Zero Silent Drop (Scan All)</h3>
-          <p>Never falsely claims complete on load. One-click <strong>Scan All</strong> walks lazy-loaded &amp; virtualized threads in order, bridges gaps automatically, and shows exactly what's in view vs cached locally.</p>
+          <p>Never falsely claims complete on load. One-click <strong>Scan All</strong> walks lazy-loaded &amp; virtualized threads in exact order and only turns green when zero gaps remain.</p>
         </article>
         <article class="feature-card">
-          <div class="feature-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+          <div class="feature-top">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+            </div>
+            <span class="feature-idx">03</span>
           </div>
           <h3>Lossless $ / $$ LaTeX Math</h3>
-          <p>Extracts exact TeX from KaTeX, MathJax, and Gemini data-math nodes and converts <code>\( \)</code> / <code>\[ \]</code> to <code>$ / $$</code> without touching code blocks or prices.</p>
+          <p>Extracts exact TeX from KaTeX, MathJax, and Gemini <code>data-math</code> nodes and converts <code>\( \)</code> / <code>\[ \]</code> to <code>$ / $$</code> without touching code blocks or prices.</p>
         </article>
         <article class="feature-card">
-          <div class="feature-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          <div class="feature-top">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </div>
+            <span class="feature-idx">04</span>
           </div>
           <h3>Selective Context Handoff &amp; Clean PDF</h3>
           <p>Check only the turns that matter and pack them with an assistant briefing prompt for a fresh session — or print a crisp PDF with native MathML and unbroken code blocks.</p>
@@ -852,8 +1165,9 @@
     </section>
 
     <section class="section wrap">
+      <span class="section-eyebrow">Comparison</span>
       <h2 class="section-title">Why TurnPack?</h2>
-      <p class="section-sub">Focused on doing four essentials right, without bloat or recurring fees.</p>
+      <p class="section-sub">Focused on doing the four essentials right, without accounts, cloud sync, or recurring fees.</p>
       <div class="table-wrap">
         <table>
           <thead>
@@ -865,7 +1179,7 @@
           </thead>
           <tbody>
             <tr>
-              <td>ChatGPT + Claude + Gemini outline rail</td>
+              <td>ChatGPT, Claude, Gemini &amp; DeepSeek outline rail</td>
               <td class="yes">Included</td>
               <td class="no">Often single-site only</td>
             </tr>
@@ -895,6 +1209,7 @@
     </section>
 
     <section id="pricing" class="section wrap">
+      <span class="section-eyebrow">Pricing</span>
       <h2 class="section-title">Simple pricing. Never a subscription.</h2>
       <p class="section-sub">Everything runs locally in your browser. Upgrade only if you want pro PDF themes and batch tools later.</p>
       <div class="pricing-grid">
@@ -903,12 +1218,12 @@
           <div class="price-val">$0</div>
           <div class="price-note">Free forever for single-conversation workflows</div>
           <ul class="price-list">
-            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Outline rail on ChatGPT, Claude &amp; Gemini</li>
+            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Outline rail on ChatGPT, Claude, Gemini &amp; DeepSeek</li>
             <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>One-click Scan All &amp; ordered virtual-scroll cache</li>
             <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Lossless Obsidian / VS Code <code>$ / $$</code> math</li>
             <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Selective Markdown, Context Handoff &amp; PDF</li>
           </ul>
-          <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/alldpedpiiohceboddgngjigibplofhl" target="_blank" rel="noopener noreferrer">Add to Chrome — Free</a>
+          <a class="btn btn-primary btn-lg" href="https://chromewebstore.google.com/detail/alldpedpiiohceboddgngjigibplofhl" target="_blank" rel="noopener noreferrer">Add to Chrome — Free</a>
         </div>
         <div class="price-card">
           <span class="price-tag">Pro Pack (Planned)</span>
@@ -920,7 +1235,7 @@
             <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Batch multi-chat export queue</li>
             <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Custom filename &amp; frontmatter templates</li>
           </ul>
-          <button class="btn btn-secondary" type="button" disabled>Planned — based on user feedback</button>
+          <button class="btn btn-secondary btn-lg" type="button" disabled>Planned — based on user feedback</button>
         </div>
       </div>
     </section>
@@ -930,7 +1245,7 @@
     <div class="wrap footer-inner">
       <span><strong>TurnPack</strong> · Pure frontend, zero data collection, built for long AI conversations.</span>
       <span class="footer-links">
-        <span>v0.5.5</span>
+        <span>v0.5.6</span>
         <a href="https://chromewebstore.google.com/detail/alldpedpiiohceboddgngjigibplofhl" target="_blank" rel="noopener noreferrer">Chrome Web Store</a>
         <a href="./privacy.html">Privacy Policy</a>
         <a href="https://github.com/GingerLessowo/turnpack-site/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
@@ -974,8 +1289,8 @@
       count.textContent = `${chosen.length}/${turnData.length}`;
       filename.textContent =
         mode === 'handoff'
-          ? 'chatgpt-ml-optimization-handoff-2026-12-30.md'
-          : 'chatgpt-ml-optimization-2026-12-30.md';
+          ? 'chatgpt-ml-optimization-handoff-2027-01-01.md'
+          : 'chatgpt-ml-optimization-2027-01-01.md';
 
       if (chosen.length === 0) {
         preview.textContent = '// Select at least one turn on the left to preview the export.';
