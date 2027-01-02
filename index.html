@@ -608,6 +608,10 @@
       transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
     }
 
+    .shot-card-featured {
+      grid-column: 1 / -1;
+    }
+
     .shot-card:hover {
       border-color: var(--border-strong);
       box-shadow: var(--shadow-card-hover);
@@ -1111,6 +1115,15 @@
           <figcaption class="shot-caption">
             <div class="shot-caption-head"><strong>Clean PDF / Print</strong><span class="shot-badge">Print-ready</span></div>
             <div>Native MathML formulas with unbroken code blocks and tables.</div>
+          </figcaption>
+        </figure>
+        <figure class="shot-card shot-card-featured">
+          <button class="shot-trigger" type="button" data-shot-src="./assets/05-deepseek-verified.png" data-shot-alt="TurnPack dark-mode outline rail running natively on DeepSeek with Verified 16 turns and clean final-answer export">
+            <img src="./assets/05-deepseek-verified.png" width="1280" height="800" loading="lazy" alt="TurnPack dark-mode outline rail running natively on DeepSeek with Verified 16 turns and clean final-answer export" />
+          </button>
+          <figcaption class="shot-caption">
+            <div class="shot-caption-head"><strong>DeepSeek Native Dark Mode</strong><span class="shot-badge">New in v0.5.6</span></div>
+            <div>Strict <code>Scan All</code> verification on <code>chat.deepseek.com</code> &amp; share pages, skipping chain-of-thought noise on export.</div>
           </figcaption>
         </figure>
       </div>
